@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HOKKAI — Gelato &amp; Hot Chocolate</title>
+  <meta name="description" content="HOKKAI — slow-churned gelato from fresh pasture milk and stone-ground hot chocolate, made daily in Bengaluru." />
+  <meta name="theme-color" content="#faf6f0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-theme="ice">
+
+  <!-- loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader__mark" src="assets/img/brand/hokkai-logo.png" alt="" width="640" height="166" />
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- header: About us · logo · Enquiry (hamburger on small screens) -->
+  <header class="header" id="header">
+    <nav class="header__inner" aria-label="Main">
+      <div class="header__side header__side--left">
+        <a href="#" class="navlink" data-to="promise"><span class="navlink__roll" data-text="About us">About us</span></a>
+      </div>
+      <a href="#top" class="logo" aria-label="HOKKAI Gelato — home">
+        <img class="logo__img" src="assets/img/brand/hokkai-logo.png" alt="HOKKAI Gelato" width="640" height="166" />
+      </a>
+      <div class="header__side header__side--right">
+        <button class="navlink navlink--cta" data-open="enquiry"><span class="navlink__roll" data-text="Enquiry">Enquiry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <!-- mobile menu -->
+  <div class="mnav" id="mnav" aria-hidden="true">
+    <div class="mnav__bg" aria-hidden="true"></div>
+    <nav class="mnav__links" aria-label="Menu">
+      <a href="#" data-to="promise" class="mnav__link"><small>01</small><span>About us</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button data-open="enquiry" class="mnav__link"><small>02</small><span>Enquiry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </nav>
+    <div class="mnav__foot">
+      <p class="mnav__label">Say hello</p>
+      <a class="js-phone" href="#"></a>
+      <a class="js-email" href="#"></a>
+      <p class="mnav__hours js-hours"></p>
+    </div>
+  </div>
+
+  <!-- sticky category toggle: sits right below the hero, then sticks under the header -->
+  <div class="toggle" id="toggle" role="tablist" aria-label="Choose category">
+    <span class="toggle__knob" aria-hidden="true"></span>
+    <button class="toggle__btn is-active" role="tab" aria-selected="true" data-theme-set="ice">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5"/><path d="M7.6 11 12 21l4.4-10"/></svg>Ice Cream</button>
+    <button class="toggle__btn" role="tab" aria-selected="false" data-theme-set="choc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h12v4a6 6 0 0 1-12 0v-4Z"/><path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H16.6"/><path d="M9 3.5c-1 1.2 1 2 0 3.2M13 3.5c-1 1.2 1 2 0 3.2"/></svg>Hot Chocolate</button>
+  </div>
+
+  <!-- back to top: a scoop (ice cream) / a cup (hot chocolate) that fills as you scroll -->
+  <button class="totop" id="totop" aria-label="Back to top">
+    <svg class="totop__ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="totop__bar" cx="32" cy="32" r="29"/></svg>
+    <svg class="totop__ico totop__ico--ice" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><clipPath id="ttIce"><rect class="totop__fill" x="0" y="0" width="64" height="64"/></clipPath>
+        <pattern id="ttWaffle" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v5M0 0h5" stroke="#9c6430" stroke-width="1.1"/></pattern></defs>
+      <path d="M22.5 31 32 52l9.5-21Z" fill="#d9a15e"/><path d="M22.5 31 32 52l9.5-21Z" fill="url(#ttWaffle)"/>
+      <circle cx="32" cy="25" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35"/>
+      <g clip-path="url(#ttIce)"><circle cx="32" cy="25" r="10.5" class="totop__scoop"/><path class="totop__scoop" d="M21.6 27c2 1.6 3.4-.8 5 .6s1.8 3.4 3.4 1.6 2.6-1.8 4 0 2.2 2.8 3.6.6 2-1.6 3-.8" stroke="none"/></g>
+      <path class="totop__arrow" d="M32 30V18m-5 5 5-5 5 5"/>
+    </svg>
+    <svg class="totop__ico totop__ico--choc" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><clipPath id="ttCup"><path d="M19 27h24v8a12 12 0 0 1-24 0Z"/></clipPath></defs>
+      <path class="totop__steam" d="M27 22c-2-2.4 2-3.6 0-6M32 22c-2-2.4 2-3.6 0-6M37 22c-2-2.4 2-3.6 0-6"/>
+      <g clip-path="url(#ttCup)"><rect class="totop__fill totop__liquid" x="16" y="27" width="30" height="22"/></g>
+      <path d="M19 27h24v8a12 12 0 0 1-24 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M43 29.5h2.2a3.6 3.6 0 0 1 0 7.2h-3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M16 48.5h30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="totop__arrow" d="M32 42V30m-5 5 5-5 5 5"/>
+    </svg>
+    <span class="totop__tip">Back to top</span>
+  </button>
+  <canvas class="theme-pour" id="themePour" aria-hidden="true"></canvas>
+
+  <!-- both worlds are built here from assets/js/content.js -->
+  <div id="worlds"></div>
+
+  <!-- product detail (collection hall) -->
+  <div class="detail" id="detail" aria-hidden="true" role="dialog" aria-label="Product details">
+    <div class="detail__wall">
+      <figure class="detail__frame"><img alt="" /><span class="detail__glass"></span></figure>
+    </div>
+    <button class="detail__close" aria-label="Close">×</button>
+    <aside class="detail__panel">
+      <div class="detail__scroll">
+        <p class="detail__slug"></p>
+        <h2 class="detail__name"></h2>
+        <p class="detail__blurb"></p>
+        <div class="detail__block"><h6>The taste</h6><p class="js-taste"></p></div>
+        <div class="detail__block"><h6>The making</h6><p class="js-making"></p></div>
+        <div class="detail__block"><h6>Pairs with</h6><p class="js-pairs"></p></div>
+        <div class="detail__specs"></div>
+        <div class="detail__actions">
+          <button class="btn btn--dark detail__order" data-open="enquiry">Order this</button>
+          <div class="detail__nav"><button class="detail__prev">← Previous</button><button class="detail__next">Next →</button></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- enquiry (centred pop-up, three gentle steps) -->
+  <aside class="panel panel--enquiry" id="enquiry" aria-hidden="true" aria-label="Enquiry" role="dialog">
+    <button class="panel__close" data-close-panel aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="enq">
+      <div class="enq__side">
+        <div class="enq__photo"><img alt="" class="js-enq-img" src="assets/img/p/ice-spoon.jpg"/></div>
+        <div class="enq__sidein">
+          <p class="enq__brand">HOKKAI <span class="js-enq-sub">Gelato</span></p>
+          <p class="enq__quote js-enq-quote">“Tell us what you’re dreaming of — a scoop, a party, a shop of your own.”</p>
+          <ul class="enq__contact">
+            <li><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></svg><a class="js-phone" href="#"></a></li>
+            <li><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg><a class="js-email" href="#"></a></li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span class="js-hours"></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="enq__main">
+        <div class="enq__head">
+          <p class="label">Enquiry</p>
+          <h3>Say <em>hello.</em></h3>
+          <ol class="enq__steps" aria-hidden="true"><li class="is-on"><b>1</b>Interest</li><li><b>2</b>Details</li><li><b>3</b>Message</li></ol>
+          <div class="enq__progress"><span></span></div>
+        </div>
+        <form class="enquiry" id="enquiryForm" novalidate>
+          <div class="enq__track">
+            <!-- step 1 -->
+            <fieldset class="enq__pane is-on" data-step="0">
+              <legend class="enq__q">What brings you to HOKKAI?</legend>
+              <div class="chips" role="radiogroup">
+                <label class="chip"><input type="radio" name="pick" value="Ice Cream"/><span class="chip__in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="5"/><path d="M7.6 11 12 21l4.4-10"/></svg><b>Ice Cream</b><small>Scoops, pints, parlour</small></span></label>
+                <label class="chip"><input type="radio" name="pick" value="Hot Chocolate"/><span class="chip__in"><svg viewBox="0 0 24 24"><path d="M5 10h12v4a6 6 0 0 1-12 0v-4Z"/><path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H16.6"/><path d="M9 3.5c-1 1.2 1 2 0 3.2M13 3.5c-1 1.2 1 2 0 3.2"/></svg><b>Hot Chocolate</b><small>Cups, bars, drops</small></span></label>
+                <label class="chip"><input type="radio" name="pick" value="Events &amp; Catering"/><span class="chip__in"><svg viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2 2M3 12h3M18.4 5.6l-2 2M21 12h-3"/><path d="M6 21h12l-1.5-8h-9Z"/></svg><b>Events &amp; Catering</b><small>Weddings, offices, parties</small></span></label>
+                <label class="chip"><input type="radio" name="pick" value="Corporate Gifting"/><span class="chip__in"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.5-4-6-4-6-1.5S12 9 12 9Zm0 0c1.5-4 6-4 6-1.5S12 9 12 9Z"/></svg><b>Corporate Gifting</b><small>Boxes, tins, hampers</small></span></label>
+                <label class="chip"><input type="radio" name="pick" value="Franchise"/><span class="chip__in"><svg viewBox="0 0 24 24"><path d="M4 10.5 5.5 4h13L20 10.5"/><path d="M4 10.5h16a2.7 2.7 0 0 1-5.3.5 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3-.5ZM5.5 13v7.5h13V13M10 20.5v-4.5h4v4.5"/></svg><b>Franchise</b><small>Open a HOKKAI</small></span></label>
+                <label class="chip"><input type="radio" name="pick" value="Something else"/><span class="chip__in"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><b>Something else</b><small>Just say hello</small></span></label>
+              </div>
+              <select name="interest" id="enqInterest" class="sr-only" tabindex="-1" aria-hidden="true">
+                <option>Ice Cream</option><option>Hot Chocolate</option><option>Events &amp; Catering</option><option>Corporate Gifting</option><option>Franchise</option><option>Something else</option>
+              </select>
+            </fieldset>
+            <!-- step 2 -->
+            <fieldset class="enq__pane" data-step="1">
+              <legend class="enq__q">How can we reach you?</legend>
+              <div class="fgrid">
+                <label class="field"><input name="name" required autocomplete="name" placeholder=" "/><span>Your name</span><i class="field__ok"></i><em class="field__err">Please tell us your name</em></label>
+                <label class="field"><input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder=" "/><span>Phone number</span><i class="field__ok"></i><em class="field__err">A 10-digit number, please</em></label>
+                <label class="field field--full"><input name="email" type="email" autocomplete="email" placeholder=" "/><span>Email <small>(optional)</small></span><i class="field__ok"></i><em class="field__err">That email looks incomplete</em></label>
+              </div>
+              <p class="enq__sub">Best way to reach you</p>
+              <div class="seg" role="radiogroup">
+                <label><input type="radio" name="via" value="Call" checked/><span>Call</span></label>
+                <label><input type="radio" name="via" value="WhatsApp"/><span>WhatsApp</span></label>
+                <label><input type="radio" name="via" value="Email"/><span>Email</span></label>
+              </div>
+            </fieldset>
+            <!-- step 3 -->
+            <fieldset class="enq__pane" data-step="2">
+              <legend class="enq__q js-q3">Tell us a little more</legend>
+              <div class="fgrid enq__extra">
+                <label class="field field--date"><input name="date" type="date" placeholder=" "/><span>Date</span></label>
+                <div class="stepper"><span class="stepper__lbl">Guests</span><button type="button" data-step-dn aria-label="Fewer guests">−</button><output name="guests">40</output><button type="button" data-step-up aria-label="More guests">+</button></div>
+                <label class="field field--city"><input name="city" placeholder=" " autocomplete="address-level2"/><span>City</span></label>
+              </div>
+              <div class="sugg" aria-label="Quick ideas"></div>
+              <label class="field field--full field--area"><textarea name="message" rows="4" id="enqMessage" maxlength="600" placeholder=" "></textarea><span>Your message</span><b class="field__count">0 / 600</b></label>
+            </fieldset>
+          </div>
+          <div class="enq__nav">
+            <button type="button" class="enq__back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+            <button type="button" class="btn btn--dark enq__next" data-next>Continue <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="submit" class="btn btn--dark enq__send">Send enquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="enquiry__ok" role="status"></p>
+        </form>
+        <div class="enq__done" aria-live="polite">
+          <svg class="enq__tick" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M25 41.5 35.5 52 56 30"/></svg>
+          <h4>Thank you<span class="js-done-name"></span>.</h4>
+          <p>Your enquiry is on its way. We usually reply within a day — sooner if it’s about gelato.</p>
+          <div class="enq__doneact"><a class="btn btn--dark js-wa" target="_blank" rel="noopener">Chat on WhatsApp</a><button type="button" class="btn btn--light" data-close-panel>Close</button></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/pour.js"></script>
+  <script src="assets/js/promise.js"></script>
+  <script src="assets/js/process-zoom.js"></script>
+  <script src="assets/js/hall.js"></script>
+  <script src="assets/js/hall3d.js"></script>
+  <script src="assets/js/hero.js"></script>
+  <script src="assets/js/occasions.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/sections.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/enquiry.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+</html>
